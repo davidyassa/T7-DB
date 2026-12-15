@@ -38,7 +38,7 @@ CREATE TABLE PublisherOrder (
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
 
-CREATE TABLE `User` (
+CREATE TABLE UserAccount (
     -- f part 2 mktob kol da. w el role han7tago fel nos
     user_id INT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
