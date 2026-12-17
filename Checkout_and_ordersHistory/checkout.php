@@ -1,0 +1,76 @@
+<?php
+session_start();
+$_SESSION['user_id'] = 1; //mo2ktan
+include 'db.php';
+
+if (!isset($_SESSION['user_id'])) {
+    die("Please log in first.");
+}
+
+$user_id = (int) $_SESSION['user_id'];
+$message = "";
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $card_number = $_POST['card_number'];
+    $expiry = $_POST['expiry'];  //m3mola ka year-month
+
+    //Card validation, hal 16 digit? (el standard)
+    if (!preg_match('/^[0-9]{16}$/', $card_number)) {
+        $message = "Card number must be 16 digits.";
+    }
+    //Expiry date validation (hal fel past? da eli yehmne)
+    elseif ($expiry == "" || $expiry < date('Y-m')) {
+        $message = "Card is expired.";
+    }
+    //Kolo tmam? RUN EL SQL
+    else {
+        try {
+            mysqli_query($connection, "CALL Checkout($user_id)");
+            $message = "Order successful!";
+        } catch (mysqli_sql_exception $error) {
+            $message = "Checkout failed: " . $error->getMessage();
+        }
+    }
+}
+?>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="checkout-box">
+        <h2>Checkout</h2>
+
+        <?php
+        $card_error = ($message == "Card number must be 16 digits.") ? $message : "";
+        $expiry_error = ($message == "Card is expired.") ? $message : "";
+        ?>
+
+        <?php if ($message != "" && $card_error == "" && $expiry_error == "") { ?>
+            <div class="message <?php echo ($message == "Order successful!") ? 'success' : 'failed'; ?>">
+                <?php echo htmlspecialchars($message); ?>
+            </div>
+        <?php } ?>
+
+        <form method="post">
+            <label>Card number</label>
+            <?php if ($card_error != "") { ?>
+                <div class="error"><?php echo htmlspecialchars($card_error); ?></div>
+            <?php } ?>
+            <input type="text" name="card_number" maxlength="16">
+
+            <label>Expiry date</label>
+            <?php if ($expiry_error != "") { ?>
+                <div class="error"><?php echo htmlspecialchars($expiry_error); ?></div>
+            <?php } ?>
+            <input type="month" name="expiry">
+
+            <input type="submit" value="Validate" class="validate-button">
+        </form>
+    </div>
+</body>
+</html>

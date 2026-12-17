@@ -16,12 +16,12 @@ CREATE TABLE Book (
     category ENUM('Science', 'Art', 'Religion', 'History', 'Geography') NOT NULL,
     quantity INT NOT NULL,
     threshold INT NOT NULL, 
-    --threshold hwa el minimum no. of books eli el store 3mlah ll ketab. Lw threshold 10, w hsal order khalah <10 hayhsl order ll restock
+    -- threshold hwa el minimum no. of books eli el store 3mlah ll ketab. Lw threshold 10, w hsal order khalah <10 hayhsl order ll restock
     FOREIGN KEY (publisher_id) REFERENCES Publisher(publisher_id)
 );
 
 CREATE TABLE BookAuthor (
-    --'A book can have many authors' fola, yeb2a table ll author
+    -- 'A book can have many authors' fola, yeb2a table ll author
     isbn VARCHAR(20),
     author_name VARCHAR(100),
     PRIMARY KEY (isbn, author_name),
@@ -29,7 +29,7 @@ CREATE TABLE BookAuthor (
 );
 
 CREATE TABLE PublisherOrder (
-    --da b2mana m2rthosh kwys, bs hawlt agm3 hagat
+    -- da b2mana m2rthosh kwys, bs hawlt agm3 hagat
     order_id INT PRIMARY KEY,
     isbn VARCHAR(20) NOT NULL,
     order_quantity INT NOT NULL,
@@ -38,8 +38,8 @@ CREATE TABLE PublisherOrder (
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
 
-CREATE TABLE `User` (
-    --f part 2 mktob kol da. w el role han7tago fel nos
+CREATE TABLE UserAccount (
+    -- f part 2 mktob kol da. w el role han7tago fel nos
     user_id INT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
@@ -61,8 +61,8 @@ CREATE TABLE CartItem (
 );
 
 CREATE TABLE Receipt (
-    --Da table feh el 'receipt' ll user
-    receipt_id INT PRIMARY KEY,
+    -- Da table feh el 'receipt' ll user
+    receipt_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     receipt_date DATE NOT NULL,
     total_price DECIMAL(10,2) NOT NULL,
@@ -70,7 +70,7 @@ CREATE TABLE Receipt (
 );
 
 CREATE TABLE ReceiptBooks (
-    --el ktob eli gwa el receipt
+    -- el ktob eli gwa el receipt
     receipt_id INT,
     isbn VARCHAR(20),
     quantity INT NOT NULL,
@@ -80,7 +80,7 @@ CREATE TABLE ReceiptBooks (
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
 
---fe hagat zyada sena fel receiptbooks w receipt, l2eto taleb fel nos total w hagat kda
---fa khalet l kol receipt el total price bt3o, w l kol ketab fel receipt el unit price. Lw ektshfna enena mst3mlnhmsh fel akher, DELETE
+-- fe hagat zyada sena fel receiptbooks w receipt, l2eto taleb fel nos total w hagat kda
+-- fa khalet l kol receipt el total price bt3o, w l kol ketab fel receipt el unit price. Lw ektshfna enena mst3mlnhmsh fel akher, DELETE
 
---NOTE: Odam fel shoghl mhtagen n7dd lw fe conditions, w le 3mlna delete hayhsl eh w kda. Da base bs.
+-- NOTE: Odam fel shoghl mhtagen n7dd lw fe conditions, w le 3mlna delete hayhsl eh w kda. Da base bs.
