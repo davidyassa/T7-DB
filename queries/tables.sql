@@ -2,7 +2,7 @@ CREATE DATABASE bookstore;
 USE bookstore;
 
 CREATE TABLE Publisher (
-    publisher_id INT PRIMARY KEY,
+    publisher_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     address VARCHAR(200) NOT NULL,
     phone VARCHAR(20) NOT NULL
@@ -31,7 +31,7 @@ CREATE TABLE BookAuthor (
 
 CREATE TABLE PublisherOrder (
     -- da b2mana m2rthosh kwys, bs hawlt agm3 hagat
-    order_id INT PRIMARY KEY,
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
     isbn VARCHAR(20) NOT NULL,
     order_quantity INT NOT NULL,
     order_date DATE NOT NULL,
