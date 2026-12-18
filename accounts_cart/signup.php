@@ -45,3 +45,5 @@ foreach ($fields as $name => $label) {
 }
 echo "<button>Create account</button></form><p><a href='login.php'>I have an account</a></p>";
 page_bottom();
+
+
