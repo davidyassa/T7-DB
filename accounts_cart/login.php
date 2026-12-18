@@ -25,3 +25,4 @@ echo "<p class='error'>" . e($error) . "</p>
 <button>Login</button></form>
 <p><a href='signup.php'>Create an account</a></p>";
 page_bottom();
+

@@ -10,3 +10,4 @@ ALTER TABLE CartItem ADD CHECK (quantity > 0);
 -- set admin user's role
 USE bookstore;
 UPDATE UserAccount SET role='admin' WHERE username='admin';
+

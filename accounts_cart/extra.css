@@ -2,4 +2,5 @@
 .checkout-form button { padding:9px 16px; background:#4a6cf7; color:white; border:0; border-radius:8px; cursor:pointer; }
 .checkout-form a { color:#9fb0ff; margin-right:14px; }
 nav { margin-bottom:16px; }
-nav form, td form { display:inline; }
+nav form, td form { display:inline; }  
+
