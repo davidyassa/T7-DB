@@ -1,4 +1,5 @@
 CREATE DATABASE bookstore;
+USE bookstore;
 
 CREATE TABLE Publisher (
     publisher_id INT PRIMARY KEY,
