@@ -31,6 +31,8 @@ end $$
 delimiter ;
 -- system reports
 -- d)how many orders 4 a particular book (isbn)
-select count(order_id) from publisherorder where isbn=?; -- el mfrood el ? dih el input ml admin m3rf4 hn implement dah ezay
+-- select count(order_id) as times_ordered from publisherorder where isbn=?; -- el mfrood el ? dih el input ml admin m3rf4 hn implement dah ezay
+-- 7atteina el line elly fo2 dahfl php :P
 -- e)pending orders from publisher order showing orderid isbn orderquant orderdate 
-select order_id, isbn, order_quantity, order_date from publisherorder where status='Pending';
+-- select order_id, isbn, order_quantity, order_date from publisherorder where status='Pending';
+-- 7atteina dah kman fl php :p

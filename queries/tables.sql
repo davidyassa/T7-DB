@@ -2,7 +2,7 @@ CREATE DATABASE bookstore;
 USE bookstore;
 
 CREATE TABLE Publisher (
-    publisher_id INT PRIMARY KEY,
+    publisher_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     address VARCHAR(200) NOT NULL,
     phone VARCHAR(20) NOT NULL
