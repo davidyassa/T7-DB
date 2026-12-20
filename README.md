@@ -43,3 +43,17 @@ The system models and implements a full bookstore platform supporting two user r
 
 * **Institution:** Faculty of Engineering, Alexandria University
 * **Course:** Database Systems (Fall 2026) — Prof. Dr. Yousry Taha
+
+## To test so far our project:
+1. Add all the provided files into ./xampp/htdocs/bookstore/
+2. For the SQL files, do the following exactly as stated:
+    - Add the tables.sql file normally as how we normally add databases
+    - Add accounts.sql (found in accounts_cart/ )
+    - IMPORT checkout.sql (found in inventory_publishers/ )
+       **How to import? Next to SQL at the top, you'll find 'import' click on it and choose the file
+    - IMPORT seed.sql
+
+3.Now, you have enetered the bookstore.
+
+## How to enter as customer/admin?
+You'll find an extra box in signup page, if left empty, the system will consider you a customer. If the secret code for admins was provided, the system will consider you an admin. If written wrong, it'll give an error.
