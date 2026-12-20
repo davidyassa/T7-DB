@@ -1,7 +1,7 @@
 <?php
-session_start();
-$_SESSION['user_id'] = 1;   //mo2ktan brdo
-include 'db.php';
+require '../accounts_cart/auth.php';   // hetet nour, starts the session and connects to the database
+
+require_login('customer');             // lw mesh logged in, BARA
 
 if (!isset($_SESSION['user_id'])) {
     die("Please log in first.");

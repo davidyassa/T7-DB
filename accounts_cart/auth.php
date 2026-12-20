@@ -7,7 +7,11 @@ function e($text) {
 function query($sql, ...$params) {
     global $connection;
     $stmt = $connection->prepare($sql);
-    $stmt->execute($params ?: null);
+    if ($params) {
+        $types = str_repeat('s', count($params));
+        $stmt->bind_param($types, ...$params);
+    }
+    $stmt->execute();
     return $stmt->get_result();
 }//sending quiries to the database w data sepertaly and  preventing sql injection (?)
 function require_login($role = null) {

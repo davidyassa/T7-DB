@@ -42,7 +42,7 @@ BEGIN
     INSERT INTO Receipt (user_id, receipt_date, total_price)
     VALUES (customer_id, CURDATE(), cart_total_price);
 
-    SET new_receipt_id = LAST_INSERT_ID(); --el receipt id AUTO INCREMENT, fahna 3yzeno fa bn2olo hat akher haga dkhltha
+    SET new_receipt_id = LAST_INSERT_ID(); -- el receipt id AUTO INCREMENT, fahna 3yzeno fa bn2olo hat akher haga dkhltha
 
     -- El cart books ll receipt
     INSERT INTO ReceiptBooks (receipt_id, isbn, quantity, unit_price)
