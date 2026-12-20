@@ -35,6 +35,7 @@ $user = query("SELECT * FROM UserAccount WHERE user_id=?", $id)->fetch_assoc();
 
 page_top('My profile');
 echo "<p>" . e($msg) . "</p><form method='post'>";
+echo "<label>Username</label><input value='" . e($user['username']) . "' readonly style='background:#5E5E5E; color:#111;'>";
 foreach ($fields as $name => $label) {
     echo "<label>$label</label><input name='$name' value='" . e($user[$name]) . "' required>";
 }

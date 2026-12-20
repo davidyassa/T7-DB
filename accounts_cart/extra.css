@@ -3,4 +3,10 @@
 .checkout-form a { color:#9fb0ff; margin-right:14px; }
 nav { margin-bottom:16px; }
 nav form, td form { display:inline; }  
+.checkout-form input:disabled {
+    background: rgba(143, 129, 129, 0.15);
+    color: white;
+    -webkit-text-fill-color: white;
+    opacity: 1;
+}
 

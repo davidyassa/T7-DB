@@ -1,11 +1,6 @@
 <?php
-session_start();
-$_SESSION['user_id'] = 1; //mo2ktan
-include 'db.php';
-
-if (!isset($_SESSION['user_id'])) {
-    die("Please log in first.");
-}
+require '../accounts_cart/auth.php';   // login Nour
+require_login('customer');             // eli mesh logged in, BARA!
 
 $user_id = (int) $_SESSION['user_id'];
 $message = "";
@@ -26,7 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     else {
         try {
             mysqli_query($connection, "CALL Checkout($user_id)");
-            $message = "Order successful!";
+            header("Location: checkout.php?success=1");   // reload the page ka normal visit, fa Back/reload mesh hat-resend el form
+            exit;
         } catch (mysqli_sql_exception $error) {
             $message = "Checkout failed: " . $error->getMessage();
         }
@@ -39,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html>
 <head>
     <title>Checkout</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>">
 </head>
 <body>
     <div class="checkout-box">
@@ -72,5 +68,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="submit" value="Validate" class="validate-button">
         </form>
     </div>
+
+    <?php if (isset($_GET['success'])) { ?>
+        <div class="modal-overlay">
+            <div class="modal-box">
+                <h3>Order successful!</h3>
+                <p>Thank you for your purchase.</p>
+                <a href="order_history.php" class="modal-button">Check past orders</a>
+                <a href="../accounts_cart/books.php" class="modal-button modal-button-light">Return to main page</a>
+            </div>
+        </div>
+    <?php } ?>
 </body>
 </html>

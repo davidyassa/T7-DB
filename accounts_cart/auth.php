@@ -7,7 +7,11 @@ function e($text) {
 function query($sql, ...$params) {
     global $connection;
     $stmt = $connection->prepare($sql);
-    $stmt->execute($params ?: null);
+    if ($params) {
+        $types = str_repeat('s', count($params));
+        $stmt->bind_param($types, ...$params);
+    }
+    $stmt->execute();
     return $stmt->get_result();
 }//sending quiries to the database w data sepertaly and  preventing sql injection (?)
 function require_login($role = null) {
@@ -26,15 +30,21 @@ function require_login($role = null) {
 function page_top($title) {
     echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>" . e($title) . "</title>
     <link rel='stylesheet' href='../Checkout_and_ordersHistory/style.css'>
-    <link rel='stylesheet' href='extra.css'></head><body>
+    <link rel='stylesheet' href='../accounts_cart/extra.css'></head><body>
     <div class='history-box checkout-form'><h2>" . e($title) . "</h2>";
     if (isset($_SESSION['user_id'])) {
-        echo "<nav><a href='profile.php'>Profile</a>";
+        echo "<nav><a href='../accounts_cart/profile.php'>Profile</a>";
         if ($_SESSION['role'] === 'customer') {
-            echo "<a href='cart.php'>Cart</a>
+            echo "<a href='../accounts_cart/books.php'>Books</a>
+            <a href='../accounts_cart/cart.php'>Cart</a>
             <a href='../Checkout_and_ordersHistory/order_history.php'>My orders</a>";
+        } else {
+            echo "<a href='../inventory_publishers/pendingorders.php'>Pending orders</a>
+            <a href='../inventory_publishers/stockupdate.php'>Update stock</a>
+            <a href='../inventory_publishers/publishers.php'>Publishers</a>
+            <a href='../inventory_publishers/ordercount.php'>Order count</a>";
         }
-        echo "<form method='post' action='logout.php'><button>Logout</button></form></nav>";
+        echo "<form method='post' action='../accounts_cart/logout.php'><button>Logout</button></form></nav>";
     }
 }
 //3ashn azbot el page bottom

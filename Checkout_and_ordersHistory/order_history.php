@@ -1,7 +1,7 @@
 <?php
-session_start();
-$_SESSION['user_id'] = 1;   //mo2ktan brdo
-include 'db.php';
+require '../accounts_cart/auth.php';   // hetet nour, starts the session and connects to the database
+
+require_login('customer');             // lw mesh logged in, BARA
 
 if (!isset($_SESSION['user_id'])) {
     die("Please log in first.");
@@ -24,10 +24,11 @@ $result = mysqli_query($connection,
 <html>
 <head>
     <title>My Orders</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>">
 </head>
 <body>
     <div class="history-box">
+         <a href="javascript:history.back()" class="back-arrow" title="Go back">&larr;</a>
         <h2>My Past Orders</h2>
 
         <?php

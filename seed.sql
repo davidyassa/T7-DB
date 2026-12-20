@@ -19,6 +19,7 @@ INSERT INTO Book (isbn, title, publisher_id, publication_year, price, category, 
 ('9780000000008', 'Ancient Egypt',             1, 2022, 300.00, 'History',   35, 10),
 ('9780000000009', 'World War II',              4, 2014, 350.00, 'History',   10, 10), 
 ('9780000000010', 'Atlas of the World',        2, 2023, 500.00, 'Geography', 15,  5);
+('9780000000011', 'Marvel''s Avengers', 2, 2020, 450.00, 'Art', 20, 5);
 
 
 INSERT INTO BookAuthor (isbn, author_name) VALUES
@@ -34,6 +35,7 @@ INSERT INTO BookAuthor (isbn, author_name) VALUES
 ('9780000000009', 'Tarek Aly'),
 ('9780000000010', 'Nadia Farouk'),
 ('9780000000010', 'John Miller');
+('9780000000011', 'Stan Lee');
 
 
 INSERT INTO PublisherOrder (isbn, order_quantity, order_date, status) VALUES

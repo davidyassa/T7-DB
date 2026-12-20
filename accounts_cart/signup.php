@@ -1,5 +1,8 @@
 <?php
 require 'auth.php';
+$admin_code = 'admin';   //secret code ll admins
+
+
 //el hytl3 lel user el fields 
 $fields = ['username'=>'Username', 'password'=>'Password', 'first_name'=>'First name',
            'last_name'=>'Last name', 'email'=>'E-mail', 'phone'=>'Phone',
@@ -21,13 +24,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($v['password']) < 8)//law el password a2al mn 8 char
      {
         $error = 'Password needs at least 8 characters.';
+    } elseif (trim($_POST['admin_code'] ?? '') !== '' && trim($_POST['admin_code']) !== $admin_code) //law kateb code w hwa ghalat
+     {
+        $error = 'Wrong admin code.';
     } else //law kol el fields sah
      {
+        $role = (trim($_POST['admin_code'] ?? '') === $admin_code) ? 'admin' : 'customer';
         $v['password'] = password_hash($v['password'], PASSWORD_DEFAULT);//hashing the password
         try // insert the new user fel database
         {
             query("INSERT INTO UserAccount (username,password,first_name,last_name,email,phone,shipping_address,role)
-                   VALUES (?,?,?,?,?,?,?,'customer')", ...array_values($v));
+            VALUES (?,?,?,?,?,?,?,?)", ...[...array_values($v), $role]);
             header('Location: login.php');
             exit;
         } catch (mysqli_sql_exception $ex)//law feh ay exception
@@ -43,7 +50,6 @@ foreach ($fields as $name => $label) {
     $type = $name === 'password' ? 'password' : 'text';
     echo "<label>$label</label><input type='$type' name='$name' required>";
 }
+echo "<label>Admin code (leave empty if you are a customer)</label><input type='password' name='admin_code'>";
 echo "<button>Create account</button></form><p><a href='login.php'>I have an account</a></p>";
 page_bottom();
-
-
