@@ -35,9 +35,10 @@ function page_top($title) {
     if (isset($_SESSION['user_id'])) {
         echo "<nav><a href='profile.php'>Profile</a>";
         if ($_SESSION['role'] === 'customer') {
-            echo "<a href='cart.php'>Cart</a>
-            <a href='../Checkout_and_ordersHistory/order_history.php'>My orders</a>";
-        }
+    echo "<a href='books.php'>Books</a>
+    <a href='cart.php'>Cart</a>
+    <a href='../Checkout_and_ordersHistory/order_history.php'>My orders</a>";
+}
         echo "<form method='post' action='logout.php'><button>Logout</button></form></nav>";
     }
 }

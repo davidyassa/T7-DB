@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user['user_id'];
         $_SESSION['role'] = $user['role'];
-        header('Location: ' . ($user['role'] === 'customer' ? 'cart.php' : 'profile.php'));
+        header('Location: ' . ($user['role'] === 'customer' ? 'books.php' : 'profile.php'));
         exit;
     }
     $error = 'Wrong username or password.';

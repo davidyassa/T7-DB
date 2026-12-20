@@ -24,10 +24,11 @@ $result = mysqli_query($connection,
 <html>
 <head>
     <title>My Orders</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>">
 </head>
 <body>
     <div class="history-box">
+         <a href="javascript:history.back()" class="back-arrow" title="Go back">&larr;</a>
         <h2>My Past Orders</h2>
 
         <?php

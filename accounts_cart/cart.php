@@ -36,10 +36,7 @@ $items = query("SELECT c.isbn, b.title, c.quantity, b.price, c.quantity*b.price 
                 WHERE c.user_id=?", $id)->fetch_all(MYSQLI_ASSOC);
 page_top('My cart');
 echo "<p>" . e($msg) . "</p>
-<form method='post'>
-<label>ISBN</label><input name='isbn' required>
-<label>Quantity</label><input type='number' name='quantity' value='1' min='1'>
-<button>Add to cart</button></form>";
+<p><a href='books.php'>+ Add more books</a></p>";
 
 if (!$items) {
     echo "<p>Your cart is empty.</p>";
