@@ -4,7 +4,6 @@ require_login('customer');
 
 $id = $_SESSION['user_id'];
 
-// The customer pressed + on a book
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $isbn = trim($_POST['isbn'] ?? '');
 
@@ -24,17 +23,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $connection->commit();
 
-    // Go back to the list, so reload can't add the book again
+    //Go back to the list, so reload can't add the book again
     $_SESSION['books_msg'] = $msg;
     header('Location: books.php');
     exit;
 }
 
-// Message from the last + press (shown once)
 $msg = $_SESSION['books_msg'] ?? '';
 unset($_SESSION['books_msg']);
 
-$books = query("SELECT isbn, title, price, quantity FROM Book ORDER BY title")->fetch_all(MYSQLI_ASSOC);
+$books = query("SELECT Book.isbn, Book.title, Book.price, Book.quantity,
+                       GROUP_CONCAT(BookAuthor.author_name SEPARATOR ', ') AS authors
+                FROM Book
+                LEFT JOIN BookAuthor ON Book.isbn = BookAuthor.isbn
+                GROUP BY Book.isbn, Book.title, Book.price, Book.quantity
+                ORDER BY Book.title")->fetch_all(MYSQLI_ASSOC);
 
 page_top('Books');
 echo "<p>" . e($msg) . "</p>";
@@ -43,10 +46,11 @@ if (!$books) {
     echo "<p>No books yet.</p>";
 } else {
     echo "<table class='order-table'>
-          <tr><th>Title</th><th>Price</th><th>Available</th><th></th></tr>";
+          <tr><th>Title</th><th>Author(s)</th><th>Price</th><th>Available</th><th></th></tr>";
     foreach ($books as $b) {
         echo "<tr>
               <td>" . e($b['title']) . "</td>
+              <td>" . e($b['authors'] ?? '-') . "</td>
               <td>{$b['price']}</td>
               <td>{$b['quantity']}</td>
               <td>";

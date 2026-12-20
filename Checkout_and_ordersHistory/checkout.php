@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <h3>Order successful!</h3>
                 <p>Thank you for your purchase.</p>
                 <a href="order_history.php" class="modal-button">Check past orders</a>
-                <a href="../accounts_cart/cart.php" class="modal-button modal-button-light">Return to main page</a>
+                <a href="../accounts_cart/books.php" class="modal-button modal-button-light">Return to main page</a>
             </div>
         </div>
     <?php } ?>
