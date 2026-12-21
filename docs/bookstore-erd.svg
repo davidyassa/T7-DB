@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="836" height="694" preserveAspectRatio="xMinYMin meet" viewBox="0 0 836 694" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Bookstore entity-relationship diagram</title>
+	<desc>Chen diagram of the bookstore catalog, publisher orders, shopping carts, accounts, and sales receipts. A double oval marks author names and double lines mark required participation.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="836" height="694"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-694)" style="clip-path: url(#clip)">
+		<g>
+			<rect x="0" y="0" width="836" height="694" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 135,576 L 135,449 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,451.3 L 135,451.3 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,446.7 L 135,446.7 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 694.7,576 L 694.7,449 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 699.3,576 L 699.3,449 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 697,449 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 174,308 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 174,308 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 673,308 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 675.3,200 L 675.3,308 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 670.7,200 L 670.7,308 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 425,200 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,202.3 L 425,202.3 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,197.7 L 425,197.7 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 135,576 L 56,657 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 135,576 L 159,666 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 135,576 L 245,639 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 135,576 L 49,525 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 697,576 L 579,643 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 697,576 L 684,667 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 697,576 L 785,650 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 697,576 L 769,535 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 297,529 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 365,585 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 463,596 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 538,529 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 343,351 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 419,328 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 493,353 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 418,449 L 548,478 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,308 L 67,361 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,308 L 756,365 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,308 L 777,267 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 52,258 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 53,162 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 54,98 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 148,92 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 148,92 L 87,27 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 148,92 L 205,27 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 249,78 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 295,121 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 382,142 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 174,200 L 294,245 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,200 L 563,126 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,200 L 674,92 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<path d="M 673,200 L 774,144 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.22;"/>
+			<rect x="81" y="561" width="108" height="30" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(87%,87%,87%); fill-rule: evenodd;"/>
+			<text x="92.49000000000001" y="571.2" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1142) scale(1,-1)">PUBLISHER</text>
+			<rect x="613" y="561" width="168" height="30" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(87%,87%,87%); fill-rule: evenodd;"/>
+			<text x="623.2375" y="571.2" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1142) scale(1,-1)">PUBLISHER_ORDER</text>
+			<rect x="383" y="434" width="70" height="30" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(87%,87%,87%); fill-rule: evenodd;"/>
+			<text x="396.325" y="444.2" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,888) scale(1,-1)">BOOK</text>
+			<rect x="101" y="185" width="146" height="30" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(87%,87%,87%); fill-rule: evenodd;"/>
+			<text x="111.91499999999999" y="195.2" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,390) scale(1,-1)">USER_ACCOUNT</text>
+			<rect x="627" y="185" width="92" height="30" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(87%,87%,87%); fill-rule: evenodd;"/>
+			<text x="640.495" y="195.2" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,390) scale(1,-1)">RECEIPT</text>
+			<polygon points="72 449, 135 478, 198 449, 135 420" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(92%,92%,92%); fill-rule: evenodd;"/>
+			<text x="97.11224999999999" y="444.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,889) scale(1,-1)">PUBLISHES</text>
+			<polygon points="636 449, 697 478, 758 449, 697 420" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(92%,92%,92%); fill-rule: evenodd;"/>
+			<text x="659.86825" y="444.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,889) scale(1,-1)">RESTOCKS</text>
+			<polygon points="104 308, 174 337, 244 308, 174 279" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(92%,92%,92%); fill-rule: evenodd;"/>
+			<text x="127.49249999999999" y="303.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,607) scale(1,-1)">HAS_IN_CART</text>
+			<polygon points="616 308, 673 337, 730 308, 673 279" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(92%,92%,92%); fill-rule: evenodd;"/>
+			<text x="638.12275" y="303.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,607) scale(1,-1)">CONTAINS</text>
+			<polygon points="368 200, 425 229, 482 200, 425 171" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(92%,92%,92%); fill-rule: evenodd;"/>
+			<text x="391.25" y="195.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,391) scale(1,-1)">RECORDS</text>
+			<ellipse cx="56.0" cy="657.0" rx="50.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="18.8615" y="652.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1305) scale(1,-1)">Publisher_id</text>
+			<path d="M 18.8615,651.06 L 93.1385,651.06 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1;"/>
+			<ellipse cx="159.0" cy="666.0" rx="34.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="140.99775" y="661.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1323) scale(1,-1)">Name</text>
+			<ellipse cx="245.0" cy="639.0" rx="42.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="220.24099999999999" y="634.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1269) scale(1,-1)">Address</text>
+			<ellipse cx="49.0" cy="525.0" rx="36.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="29.48575" y="520.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1041) scale(1,-1)">Phone</text>
+			<ellipse cx="579.0" cy="643.0" rx="42.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="552.7425" y="638.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1277) scale(1,-1)">Order_id</text>
+			<path d="M 552.7425,637.06 L 605.2575,637.06 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1;"/>
+			<ellipse cx="684.0" cy="667.0" rx="50.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="649.8585" y="662.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1325) scale(1,-1)">Order_date</text>
+			<ellipse cx="785.0" cy="650.0" rx="33.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="765.86375" y="645.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1291) scale(1,-1)">Status</text>
+			<ellipse cx="769.0" cy="535.0" rx="60.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="724.3555" y="530.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1061) scale(1,-1)">Order_quantity</text>
+			<ellipse cx="297.0" cy="529.0" rx="31.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="281.2455" y="524.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1049) scale(1,-1)">ISBN</text>
+			<path d="M 281.2455,523.06 L 312.7545,523.06 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1;"/>
+			<ellipse cx="365.0" cy="585.0" rx="28.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="352.24925" y="580.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1161) scale(1,-1)">Title</text>
+			<ellipse cx="463.0" cy="596.0" rx="65.0" ry="17.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<ellipse cx="463.0" cy="596.0" rx="60.0" ry="13.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="422.47974999999997" y="591.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1183) scale(1,-1)">Author_name</text>
+			<ellipse cx="538.0" cy="529.0" rx="70.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="488.104" y="524.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1049) scale(1,-1)">Publication_year</text>
+			<ellipse cx="343.0" cy="351.0" rx="32.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="327.6235" y="346.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,693) scale(1,-1)">Price</text>
+			<ellipse cx="419.0" cy="328.0" rx="43.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="391.61525" y="323.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,647) scale(1,-1)">Category</text>
+			<ellipse cx="493.0" cy="353.0" rx="43.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="467.863" y="348.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,697) scale(1,-1)">Quantity</text>
+			<ellipse cx="548.0" cy="478.0" rx="48.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="517.9895" y="473.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,947) scale(1,-1)">Threshold</text>
+			<ellipse cx="67.0" cy="361.0" rx="58.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="26.857750000000003" y="356.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,713) scale(1,-1)">Cart_quantity</text>
+			<ellipse cx="756.0" cy="365.0" rx="60.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="715.10175" y="360.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,721) scale(1,-1)">Sold_quantity</text>
+			<ellipse cx="777.0" cy="267.0" rx="48.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="746.61825" y="262.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,525) scale(1,-1)">Unit_price</text>
+			<ellipse cx="52.0" cy="258.0" rx="39.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="28.746249999999996" y="253.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,507) scale(1,-1)">User_id</text>
+			<path d="M 28.74625,252.06 L 75.25375,252.06 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1;"/>
+			<ellipse cx="53.0" cy="162.0" rx="48.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="21.869" y="157.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,315) scale(1,-1)">Username</text>
+			<ellipse cx="54.0" cy="98.0" rx="45.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="24.367500000000003" y="93.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,187) scale(1,-1)">Password</text>
+			<ellipse cx="148.0" cy="92.0" rx="32.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="129.99775" y="87.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,175) scale(1,-1)">Name</text>
+			<ellipse cx="87.0" cy="27.0" rx="50.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="53.243249999999996" y="22.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,45) scale(1,-1)">First_name</text>
+			<ellipse cx="205.0" cy="27.0" rx="49.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="171.60775" y="22.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,45) scale(1,-1)">Last_name</text>
+			<ellipse cx="249.0" cy="78.0" rx="30.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="232.125" y="73.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,147) scale(1,-1)">Email</text>
+			<ellipse cx="295.0" cy="121.0" rx="34.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="275.48575" y="116.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,233) scale(1,-1)">Phone</text>
+			<ellipse cx="382.0" cy="142.0" rx="76.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="327.973" y="137.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,275) scale(1,-1)">Shipping_address</text>
+			<ellipse cx="294.0" cy="245.0" rx="29.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="280.122" y="240.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,481) scale(1,-1)">Role</text>
+			<ellipse cx="563.0" cy="126.0" rx="47.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="531.113" y="121.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,243) scale(1,-1)">Receipt_id</text>
+			<path d="M 531.113,120.06 L 594.887,120.06 Z" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1;"/>
+			<ellipse cx="674.0" cy="92.0" rx="56.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="634.229" y="87.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,175) scale(1,-1)">Receipt_date</text>
+			<ellipse cx="774.0" cy="144.0" rx="49.0" ry="14.0" style="stroke: rgb(9%,9%,9%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="740.6145" y="139.68" style="font-family: Helvetica, Arial, sans-serif; font-size: 13.5px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,279) scale(1,-1)">Total_price</text>
+			<text x="140.83" y="511" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1022) scale(1,-1)">1</text>
+			<text x="339.585" y="457" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,914) scale(1,-1)">N</text>
+			<text x="676.585" y="501" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,1002) scale(1,-1)">N</text>
+			<text x="601.83" y="457" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,914) scale(1,-1)">1</text>
+			<text x="312.585" y="404" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,808) scale(1,-1)">N</text>
+			<text x="181.7525" y="252" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,504) scale(1,-1)">M</text>
+			<text x="508.585" y="405" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,810) scale(1,-1)">N</text>
+			<text x="680.7525" y="252" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,504) scale(1,-1)">M</text>
+			<text x="277.83" y="208" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,416) scale(1,-1)">1</text>
+			<text x="597.585" y="208" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(9%,9%,9%); stroke:none;" transform="translate(0,416) scale(1,-1)">N</text>
+		</g>
+	</g>
+</svg>
