@@ -21,16 +21,17 @@ $result = mysqli_query($connection,
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Orders</title>
     <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>">
+    <link rel="stylesheet" href="../style.css?v=<?php echo filemtime(__DIR__ . '/../style.css'); ?>">
 </head>
 <body>
     <div class="history-box">
          <a href="javascript:history.back()" class="back-arrow" title="Go back">&larr;</a>
-        <h2><a class="page-title-link" href="../index.php">My Past Orders</a></h2>
+        <?php renderBookstorePageHeader('My Past Orders'); ?>
 
         <?php
         $current_receipt = 0;

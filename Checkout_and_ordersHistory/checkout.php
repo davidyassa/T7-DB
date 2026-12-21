@@ -32,15 +32,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Checkout</title>
     <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>">
+    <link rel="stylesheet" href="../style.css?v=<?php echo filemtime(__DIR__ . '/../style.css'); ?>">
 </head>
 <body>
     <div class="checkout-box">
-        <h2><a class="page-title-link" href="../index.php">Checkout</a></h2>
+        <?php renderBookstorePageHeader('Checkout'); ?>
 
         <?php
         $card_error = ($message == "Card number must be 16 digits.") ? $message : "";

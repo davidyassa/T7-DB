@@ -17,7 +17,6 @@ $orders = query("SELECT order_id, isbn, order_quantity, order_date
                  ORDER BY order_date")->fetch_all(MYSQLI_ASSOC);
 
 page_top('Pending publisher orders');
-echo "<link rel='stylesheet' href='../accounts_cart/extra.css'>";
 echo "<p>" . e($msg) . "</p>";
 
 if (!$orders) {

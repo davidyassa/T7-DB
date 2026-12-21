@@ -34,12 +34,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $user = query("SELECT * FROM UserAccount WHERE user_id=?", $id)->fetch_assoc();
 
 page_top('My profile');
-echo "<p>" . e($msg) . "</p><form method='post'>";
-echo "<label>Username</label><input value='" . e($user['username']) . "' readonly style='background:#5E5E5E; color:#111;'>";
-foreach ($fields as $name => $label) {
-    echo "<label>$label</label><input name='$name' value='" . e($user[$name]) . "' required>";
-}
-echo "<label>Current password (only to change it)</label><input type='password' name='current_password'>
-<label>New password</label><input type='password' name='new_password'>
-<button>Save</button></form>";
-page_bottom();
+?>
+<?php if ($msg !== ''): ?>
+    <p role="status"><?= e($msg) ?></p>
+<?php endif; ?>
+<form method="post">
+    <div class="account-fields">
+        <label>Username
+            <input value="<?= e($user['username']) ?>" autocomplete="username" readonly>
+        </label>
+        <?php foreach (['email', 'first_name', 'last_name', 'phone', 'shipping_address'] as $name): ?>
+            <label>
+                <?= e($fields[$name]) ?>
+                <input name="<?= e($name) ?>" value="<?= e($user[$name]) ?>" required>
+            </label>
+        <?php endforeach; ?>
+        <label>Current password
+            <input type="password" name="current_password" autocomplete="current-password" aria-describedby="password-note">
+        </label>
+        <label>New password
+            <input type="password" name="new_password" autocomplete="new-password" aria-describedby="password-note">
+        </label>
+    </div>
+    <p id="password-note">To change your password, enter your current password and a new one of at least 8 characters.</p>
+    <button type="submit">Save</button>
+</form>
+<?php page_bottom(); ?>
