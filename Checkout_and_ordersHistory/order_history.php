@@ -24,6 +24,7 @@ $result = mysqli_query($connection,
 <html>
 <head>
     <title>My Orders</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>">
 </head>
 <body>

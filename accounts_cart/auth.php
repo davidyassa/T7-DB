@@ -29,6 +29,7 @@ function require_login($role = null) {
 //3ashn azbot el page title w el nav bar
 function page_top($title) {
     echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>" . e($title) . "</title>
+    <link rel='icon' type='image/png' href='../favicon.png'>
     <link rel='stylesheet' href='../Checkout_and_ordersHistory/style.css'>
     <link rel='stylesheet' href='../accounts_cart/extra.css'></head><body>
     <div class='history-box checkout-form'><h2>" . e($title) . "</h2>";
