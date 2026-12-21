@@ -1,14 +1,14 @@
-CREATE DATABASE bookstore;
+CREATE DATABASE IF NOT EXISTS bookstore;
 USE bookstore;
 
-CREATE TABLE Publisher (
+CREATE TABLE IF NOT EXISTS Publisher (
     publisher_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     address VARCHAR(200) NOT NULL,
     phone VARCHAR(20) NOT NULL
 );
 
-CREATE TABLE Book (
+CREATE TABLE IF NOT EXISTS Book (
     isbn VARCHAR(20) PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
     publisher_id INT NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE Book (
     FOREIGN KEY (publisher_id) REFERENCES Publisher(publisher_id)
 );
 
-CREATE TABLE BookAuthor (
+CREATE TABLE IF NOT EXISTS BookAuthor (
     -- 'A book can have many authors' fola, yeb2a table ll author
     isbn VARCHAR(20),
     author_name VARCHAR(100),
@@ -29,7 +29,7 @@ CREATE TABLE BookAuthor (
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
 
-CREATE TABLE PublisherOrder (
+CREATE TABLE IF NOT EXISTS PublisherOrder (
     -- da b2mana m2rthosh kwys, bs hawlt agm3 hagat
     order_id INT AUTO_INCREMENT PRIMARY KEY,
     isbn VARCHAR(20) NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE PublisherOrder (
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
 
-CREATE TABLE UserAccount (
+CREATE TABLE IF NOT EXISTS UserAccount (
     -- f part 2 mktob kol da. w el role han7tago fel nos
     user_id INT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -52,7 +52,7 @@ CREATE TABLE UserAccount (
     role ENUM('admin', 'customer') NOT NULL
 );
 
-CREATE TABLE CartItem (
+CREATE TABLE IF NOT EXISTS CartItem (
     user_id INT,
     isbn VARCHAR(20),
     quantity INT NOT NULL,
@@ -61,7 +61,7 @@ CREATE TABLE CartItem (
     FOREIGN KEY (isbn) REFERENCES Book(isbn)
 );
 
-CREATE TABLE Receipt (
+CREATE TABLE IF NOT EXISTS Receipt (
     -- Da table feh el 'receipt' ll user
     receipt_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -70,7 +70,7 @@ CREATE TABLE Receipt (
     FOREIGN KEY (user_id) REFERENCES UserAccount(user_id)
 );
 
-CREATE TABLE ReceiptBooks (
+CREATE TABLE IF NOT EXISTS ReceiptBooks (
     -- el ktob eli gwa el receipt
     receipt_id INT,
     isbn VARCHAR(20),

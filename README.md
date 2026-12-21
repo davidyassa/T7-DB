@@ -44,16 +44,21 @@ The system models and implements a full bookstore platform supporting two user r
 * **Institution:** Faculty of Engineering, Alexandria University
 * **Course:** Database Systems (Fall 2026) — Prof. Dr. Yousry Taha
 
-## To test so far our project:
-1. Add all the provided files into ./xampp/htdocs/bookstore/
-2. For the SQL files, do the following exactly as stated:
-    - Add the tables.sql file normally as how we normally add databases
-    - Add accounts.sql (found in accounts_cart/ )
-    - IMPORT checkout.sql (found in inventory_publishers/ )
-       **How to import? Next to SQL at the top, you'll find 'import' click on it and choose the file
-    - IMPORT seed.sql
+## Testing locally with XAMPP
 
-3.Now, you have enetered the bookstore.
+1. Place this project in XAMPP’s `htdocs/bookstore/` folder. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+2. For a fresh setup, open [phpMyAdmin](http://localhost/phpmyadmin/) and use **Import** to run the scripts from `queries/` in this order.
+
+   1. `1-tables.sql` creates the `bookstore` database and its tables. Import this from the phpMyAdmin home page.
+   2. `2-accounts.sql` adds account and cart constraints.
+   3. `3-checkout.sql` installs the `Checkout` procedure.
+   4. `4-inventory.sql` installs the stock and publisher order triggers.
+   5. `seed.sql` loads sample publishers, books, authors, and publisher orders.
+
+   After the first import, select the `bookstore` database for the remaining scripts. If you already ran `3-checkout.sql` from the **SQL** tab, check **Routines** in `bookstore`. If `Checkout` appears there, skip that import.
+3. Open the [bookstore home page](http://localhost/bookstore/) and choose **Create account** or **Log in**.
+   - **Customer:** Leave the **Admin code** field blank at signup. Log in, add an in-stock book to the cart, and open **Cart** → **Checkout**. Use a 16-digit test number and a future expiry month. Verify that the cart clears and the purchase appears in your order history.
+   - **Administrator:** Sign up with the admin code and log in. Open **Pending orders**, confirm a seeded order, and verify that it disappears from the pending list and the book’s stock increases by the ordered quantity.
 
 ## How to enter as customer/admin?
 You'll find an extra box in signup page, if left empty, the system will consider you a customer. If the secret code for admins was provided, the system will consider you an admin. If written wrong, it'll give an error.

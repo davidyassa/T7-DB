@@ -1,3 +1,4 @@
+USE bookstore;
 -- modify existing books
 -- b,c)
 delimiter $$
