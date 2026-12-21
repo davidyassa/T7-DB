@@ -1,11 +1,71 @@
 <?php
 require 'auth.php';
-require_login('customer');
+require_login();
 
-$id = $_SESSION['user_id'];
+$categories = ['Science', 'Art', 'Religion', 'History', 'Geography'];
+$is_admin = $_SESSION['role'] === 'admin';
 
+function read_book_filters(): array
+{
+    $filters = [];
+    foreach (['isbn', 'title', 'category', 'author', 'publisher', 'year', 'price'] as $field) {
+        $value = $_GET[$field] ?? '';
+        $filters[$field] = is_string($value) ? trim($value) : '';
+    }
+    return $filters;
+}
+
+function search_books(array $filters): array
+{
+    // Match identifiers and numeric fields exactly. Accept a formatted ISBN too.
+    $conditions = [
+        'isbn' => 'b.isbn IN (?, ?)',
+        'category' => 'b.category = ?',
+        'year' => 'b.publication_year = ?',
+        'price' => 'b.price = ?',
+        'title' => "b.title LIKE ? ESCAPE '!'",
+        'publisher' => "p.name LIKE ? ESCAPE '!'",
+        // Filter by an author without removing the other authors from the displayed list.
+        'author' => "EXISTS (SELECT 1 FROM BookAuthor a
+                             WHERE a.isbn = b.isbn AND a.author_name LIKE ? ESCAPE '!')",
+    ];
+    $where = [];
+    $params = [];
+    foreach ($filters as $field => $value) {
+        $where[] = $conditions[$field];
+        if ($field === 'isbn') {
+            $params[] = $value;
+            $params[] = strtoupper(str_replace('-', '', $value));
+        } elseif (in_array($field, ['title', 'publisher', 'author'], true)) {
+            // Treat percent and underscore as ordinary text entered by the user.
+            $params[] = '%' . strtr($value, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+        } else {
+            $params[] = $value;
+        }
+    }
+
+    $sql = "SELECT b.isbn, b.title, b.price, b.quantity, b.category, b.publication_year,
+                   p.name AS publisher,
+                   (SELECT GROUP_CONCAT(a.author_name ORDER BY a.author_name SEPARATOR ', ')
+                    FROM BookAuthor a WHERE a.isbn = b.isbn) AS authors
+            FROM Book b
+            JOIN Publisher p ON p.publisher_id = b.publisher_id";
+    if ($where) {
+        $sql .= ' WHERE ' . implode(' AND ', $where);
+    }
+    return query($sql . ' ORDER BY b.title, b.isbn', ...$params)->fetch_all(MYSQLI_ASSOC);
+}
+
+$filters = read_book_filters();
+// Keep zero as a valid price filter and omit unused filters from the URL.
+$active_filters = array_filter($filters, static fn($value) => $value !== '');
+
+// Both roles can browse, but only customers can add a book to their cart.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $isbn = trim($_POST['isbn'] ?? '');
+    require_login('customer');
+    $id = $_SESSION['user_id'];
+    $isbn = $_POST['isbn'] ?? '';
+    $isbn = is_string($isbn) ? trim($isbn) : '';
 
     $connection->begin_transaction();
     query("SELECT user_id FROM UserAccount WHERE user_id=? FOR UPDATE", $id);
@@ -23,47 +83,88 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $connection->commit();
 
-    //Go back to the list, so reload can't add the book again
+    // Return to the same search results without resubmitting the cart action on refresh.
     $_SESSION['books_msg'] = $msg;
-    header('Location: books.php');
+    $search = $active_filters ? '?' . http_build_query($active_filters) : '';
+    header('Location: books.php' . $search, true, 303);
     exit;
 }
 
 $msg = $_SESSION['books_msg'] ?? '';
 unset($_SESSION['books_msg']);
 
-$books = query("SELECT Book.isbn, Book.title, Book.price, Book.quantity,
-                       GROUP_CONCAT(BookAuthor.author_name SEPARATOR ', ') AS authors
-                FROM Book
-                LEFT JOIN BookAuthor ON Book.isbn = BookAuthor.isbn
-                GROUP BY Book.isbn, Book.title, Book.price, Book.quantity
-                ORDER BY Book.title")->fetch_all(MYSQLI_ASSOC);
+// Validate numeric filters before comparing them with SQL numbers.
+$error = '';
+if ($filters['category'] !== '' && !in_array($filters['category'], $categories, true)) {
+    $error = 'Select a valid category.';
+} elseif ($filters['year'] !== '' && !preg_match('/\A[1-9][0-9]{0,3}\z/', $filters['year'])) {
+    $error = 'Enter a publication year from 1 to 9999.';
+} elseif ($filters['price'] !== '' && !preg_match('/\A[0-9]{1,6}(?:\.[0-9]{1,2})?\z/', $filters['price'])) {
+    $error = 'Enter a price from 0 to 999999.99.';
+}
+$books = $error === '' ? search_books($active_filters) : [];
 
 page_top('Books');
-echo "<p>" . e($msg) . "</p>";
+?>
+<?php if ($msg !== ''): ?>
+    <p role="status"><?= e($msg) ?></p>
+<?php endif; ?>
+<?php if ($is_admin): ?>
+    <p><a href="../catalog/book_form.php">Add book</a></p>
+<?php endif; ?>
 
-if (!$books) {
-    echo "<p>No books yet.</p>";
-} else {
-    echo "<table class='order-table'>
-          <tr><th>Title</th><th>Author(s)</th><th>Price</th><th>Available</th><th></th></tr>";
-    foreach ($books as $b) {
-        echo "<tr>
-              <td>" . e($b['title']) . "</td>
-              <td>" . e($b['authors'] ?? '-') . "</td>
-              <td>{$b['price']}</td>
-              <td>{$b['quantity']}</td>
-              <td>";
-        if ($b['quantity'] > 0) {
-            echo "<form method='post'>
-                  <input type='hidden' name='isbn' value='" . e($b['isbn']) . "'>
-                  <button title='Add to cart'>+</button>
-                  </form>";
-        } else {
-            echo "Out of stock";
-        }
-        echo "</td></tr>";
-    }
-    echo "</table>";
-}
-page_bottom();
+<?php // GET keeps the search filters in the URL so the results can be revisited. ?>
+<form method="get" action="books.php">
+    <div class="book-filters">
+        <?php foreach (['isbn' => 'ISBN', 'title' => 'Title', 'author' => 'Author', 'publisher' => 'Publisher'] as $field => $label): ?>
+            <label><?= $label ?> <input name="<?= $field ?>" value="<?= e($filters[$field]) ?>"></label>
+        <?php endforeach; ?>
+        <label>Category
+            <select name="category">
+                <option value="">All categories</option>
+                <?php foreach ($categories as $category): ?>
+                    <option <?= $filters['category'] === $category ? 'selected' : '' ?>><?= e($category) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label>Publication year <input type="number" name="year" min="1" max="9999" value="<?= e($filters['year']) ?>"></label>
+        <label>Price <input name="price" inputmode="decimal" value="<?= e($filters['price']) ?>"></label>
+    </div>
+    <button>Search</button>
+    <a href="books.php">Clear</a>
+</form>
+
+<?php if ($error !== ''): ?>
+    <p role="alert"><?= e($error) ?></p>
+<?php elseif (!$books): ?>
+    <p><?= $active_filters ? 'No books match your search.' : 'No books yet.' ?></p>
+<?php else: ?>
+    <?php // Group the book details together to keep the results table compact. ?>
+    <div class="book-results">
+        <table class="order-table">
+            <tr><th>Book</th><th>Authors and publisher</th><th>Price</th><th>Available</th><th>Action</th></tr>
+            <?php foreach ($books as $book): ?>
+                <tr>
+                    <td>
+                        <strong><?= e($book['title']) ?></strong><br>
+                        <small><?= e($book['isbn']) ?> · <?= e($book['category']) ?> · <?= e($book['publication_year']) ?></small>
+                    </td>
+                    <td><?= e($book['authors'] ?? '-') ?><br><small><?= e($book['publisher']) ?></small></td>
+                    <td><?= e($book['price']) ?></td>
+                    <td><?= $book['quantity'] > 0 ? e($book['quantity']) : 'Out of stock' ?></td>
+                    <td>
+                        <?php if ($is_admin): ?>
+                            <a href="../catalog/book_form.php?isbn=<?= rawurlencode($book['isbn']) ?>">Edit</a>
+                        <?php elseif ($book['quantity'] > 0): ?>
+                            <form method="post">
+                                <input type="hidden" name="isbn" value="<?= e($book['isbn']) ?>">
+                                <button title="Add to cart" aria-label="Add to cart">+</button>
+                            </form>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    </div>
+<?php endif; ?>
+<?php page_bottom(); ?>

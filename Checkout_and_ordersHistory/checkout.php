@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="checkout-box">
-        <h2>Checkout</h2>
+        <h2><a class="page-title-link" href="../index.php">Checkout</a></h2>
 
         <?php
         $card_error = ($message == "Card number must be 16 digits.") ? $message : "";

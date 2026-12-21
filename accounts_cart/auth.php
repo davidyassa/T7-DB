@@ -32,7 +32,7 @@ function page_top($title) {
     <link rel='icon' type='image/png' href='../favicon.png'>
     <link rel='stylesheet' href='../Checkout_and_ordersHistory/style.css'>
     <link rel='stylesheet' href='../accounts_cart/extra.css'></head><body>
-    <div class='history-box checkout-form'><h2>" . e($title) . "</h2>";
+    <div class='history-box checkout-form'><h2><a class='page-title-link' href='../index.php'>" . e($title) . "</a></h2>";
     if (isset($_SESSION['user_id'])) {
         echo "<nav><a href='../accounts_cart/profile.php'>Profile</a>";
         if ($_SESSION['role'] === 'customer') {
@@ -40,7 +40,9 @@ function page_top($title) {
             <a href='../accounts_cart/cart.php'>Cart</a>
             <a href='../Checkout_and_ordersHistory/order_history.php'>My orders</a>";
         } else {
-            echo "<a href='../inventory_publishers/pendingorders.php'>Pending orders</a>
+            echo "<a href='../accounts_cart/books.php'>Books</a>
+            <a href='../catalog/sales_reports.php'>Sales reports</a>
+            <a href='../inventory_publishers/pendingorders.php'>Pending orders</a>
             <a href='../inventory_publishers/stockupdate.php'>Update stock</a>
             <a href='../inventory_publishers/publishers.php'>Publishers</a>
             <a href='../inventory_publishers/ordercount.php'>Order count</a>";

@@ -3,21 +3,23 @@ function renderBookstoreHeader(?string $role): void
 {
     $menus = [
         'guest' => [
-            'Log in' => 'accounts_cart/login.php',
+            'Login' => 'accounts_cart/login.php',
             'Create account' => 'accounts_cart/signup.php',
         ],
         'customer' => [
-            'Browse books' => 'accounts_cart/books.php',
-            'Cart' => 'accounts_cart/cart.php',
-            'Order history' => 'Checkout_and_ordersHistory/order_history.php',
             'Profile' => 'accounts_cart/profile.php',
+            'Books' => 'accounts_cart/books.php',
+            'Cart' => 'accounts_cart/cart.php',
+            'My orders' => 'Checkout_and_ordersHistory/order_history.php',
         ],
         'admin' => [
+            'Profile' => 'accounts_cart/profile.php',
+            'Books' => 'accounts_cart/books.php',
+            'Sales reports' => 'catalog/sales_reports.php',
+            'Pending orders' => 'inventory_publishers/pendingorders.php',
             'Update stock' => 'inventory_publishers/stockupdate.php',
             'Publishers' => 'inventory_publishers/publishers.php',
-            'Pending orders' => 'inventory_publishers/pendingorders.php',
-            'Replenishment order count' => 'inventory_publishers/ordercount.php',
-            'Profile' => 'accounts_cart/profile.php',
+            'Order count' => 'inventory_publishers/ordercount.php',
         ],
     ];
 
@@ -34,7 +36,7 @@ function renderBookstoreHeader(?string $role): void
             <?php endforeach; ?>
             <?php if ($menuRole !== 'guest'): ?>
                 <form method="post" action="accounts_cart/logout.php">
-                    <button type="submit">Log out</button>
+                    <button type="submit">Logout</button>
                 </form>
             <?php endif; ?>
         </nav>

@@ -180,6 +180,17 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
+h2 a.page-title-link {
+    color: inherit;
+    margin: 0;
+    text-decoration: none;
+}
+
+h2 a.page-title-link:hover,
+h2 a.page-title-link:focus-visible {
+    text-decoration: underline;
+}
+
 .back-arrow {
     display: inline-block;
     font-size: 28px;

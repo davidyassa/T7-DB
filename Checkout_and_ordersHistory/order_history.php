@@ -30,7 +30,7 @@ $result = mysqli_query($connection,
 <body>
     <div class="history-box">
          <a href="javascript:history.back()" class="back-arrow" title="Go back">&larr;</a>
-        <h2>My Past Orders</h2>
+        <h2><a class="page-title-link" href="../index.php">My Past Orders</a></h2>
 
         <?php
         $current_receipt = 0;
