@@ -45,11 +45,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 //display the form
 page_top('Sign up');
-echo "<p class='error'>" . e($error) . "</p><form method='post'>";
-foreach ($fields as $name => $label) {
-    $type = $name === 'password' ? 'password' : 'text';
-    echo "<label>$label</label><input type='$type' name='$name' required>";
-}
-echo "<label>Admin code (leave empty if you are a customer)</label><input type='password' name='admin_code'>";
-echo "<button>Create account</button></form><p><a href='login.php'>I have an account</a></p>";
-page_bottom();
+?>
+<?php if ($error !== ''): ?>
+    <p class="error" role="alert"><?= e($error) ?></p>
+<?php endif; ?>
+<form method="post" class="signup-form">
+    <div class="account-fields">
+        <?php foreach ($fields as $name => $label): ?>
+            <label<?= $name === 'shipping_address' ? ' class="wide-field"' : '' ?>>
+                <?= e($label) ?>
+                <input type="<?= $name === 'password' ? 'password' : 'text' ?>" name="<?= e($name) ?>" required>
+            </label>
+        <?php endforeach; ?>
+    </div>
+    <div class="signup-actions">
+        <button type="submit">Create account</button>
+        <label>Admin code <small>(optional)</small>
+            <input type="password" name="admin_code">
+        </label>
+    </div>
+</form>
+<p class="account-link"><a href="login.php">I have an account</a></p>
+<?php page_bottom(); ?>

@@ -12,7 +12,6 @@ if ($isbn !== '') {
 }
 
 page_top('Times a book was ordered');
-echo "<link rel='stylesheet' href='../accounts_cart/extra.css'>";
 echo "<form method='post'>
       <label>ISBN</label>
       <input name='isbn' value='" . e($isbn) . "' required>

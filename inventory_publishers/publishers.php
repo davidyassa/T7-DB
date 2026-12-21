@@ -42,7 +42,6 @@ $publishers = query("SELECT publisher_id, name, address, phone FROM Publisher OR
               ->fetch_all(MYSQLI_ASSOC);
 
 page_top('Publishers');
-echo "<link rel='stylesheet' href='../accounts_cart/extra.css'>";
 echo "<p>" . e($msg) . "</p>";
 
 echo "<h3>" . ($edit_id ? "Edit publisher #$edit_id" : "Add publisher") . "</h3>
