@@ -18,4 +18,3 @@ A PHP and MariaDB project for Database Systems, Fall 2026, at Alexandria Univers
 - In [phpMyAdmin](http://localhost/phpmyadmin/), import [setup.sql](queries/setup.sql), then select `bookstore` and import [seed.sql](queries/seed.sql).
 - Open the [bookstore](http://localhost/bookstore/) and sign in as `demo_admin` for reports or `demo_customer` for the preloaded checkout. Both use `BookstoreDemo26!`.
 - Follow the [demo checklist](docs/project-report.md#catalog-and-reporting-demo) for expected report totals and inventory changes.
-- For an existing database from before the counter-sale update, import [upgrade-sales.sql](queries/upgrade-sales.sql) to install the shared sale procedure and updated restock trigger.
