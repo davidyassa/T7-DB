@@ -1,8 +1,6 @@
 <?php
 function renderBookstoreBrand(string $basePath): void
 {
-    echo "<script>addEventListener('pageshow', e => { if (e.persisted) location.reload(); });</script>";
-    $script = $_SERVER['SCRIPT_NAME'];
     ?>
     <a class="store-brand" href="<?= $basePath ?>index.php" aria-label="Bookstore home">
         <img src="<?= $basePath ?>favicon.png" alt="" width="64" height="64">
@@ -59,6 +57,7 @@ function renderBookstoreMenu(?string $role, string $basePath, string $currentPag
 
 function renderBookstorePageHeader(string $title): void
 {
+    echo "<script>addEventListener('pageshow', e => { if (e.persisted) location.reload(); });</script>";
     $script = $_SERVER['SCRIPT_NAME'];
     $currentPage = basename(dirname($script)) . '/' . basename($script);
     $role = isset($_SESSION['user_id']) ? ($_SESSION['role'] ?? null) : null;
