@@ -4,7 +4,8 @@ require_login('customer');             // eli mesh logged in, BARA!
 
 $user_id = (int) $_SESSION['user_id'];
 $message = "";
-
+$order_done = isset($_SESSION['order_done']); 
+unset($_SESSION['order_done']);
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $card_number = $_POST['card_number'];
     $expiry = $_POST['expiry'];  //m3mola ka year-month
@@ -14,14 +15,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $message = "Card number must be 16 digits.";
     }
     //Expiry date validation (hal fel past? da eli yehmne)
-    elseif ($expiry == "" || $expiry < date('Y-m')) {
+    elseif (!preg_match('/\A[0-9]{4}-(0[1-9]|1[0-2])\z/', $expiry) || $expiry < date('Y-m')) {
         $message = "Card is expired.";
     }
     //Kolo tmam? RUN EL SQL
     else {
         try {
             mysqli_query($connection, "CALL Checkout($user_id)");
-            header("Location: checkout.php?success=1");   // reload the page ka normal visit, fa Back/reload mesh hat-resend el form
+            $_SESSION['order_done'] = true; 
+            header("Location: checkout.php");   // reload the page ka normal visit, fa Back/reload mesh hat-resend el form
             exit;
         } catch (mysqli_sql_exception $error) {
             $message = "Checkout failed: " . $error->getMessage();
@@ -71,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </form>
     </div>
 
-    <?php if (isset($_GET['success'])) { ?>
+    <?php if ($order_done) { ?>
         <div class="modal-overlay">
             <div class="modal-box">
                 <h3>Order successful!</h3>

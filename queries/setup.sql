@@ -21,7 +21,7 @@ CREATE TABLE Book (
     quantity INT NOT NULL,
     threshold INT NOT NULL,
     -- threshold hwa el minimum no. of books eli el store 3mlah ll ketab. Lw threshold 10, w hsal order khalah <10 hayhsl order ll restock
-    FOREIGN KEY (publisher_id) REFERENCES Publisher(publisher_id)
+    FOREIGN KEY (publisher_id) REFERENCES Publisher(publisher_id) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 CREATE TABLE BookAuthor (
@@ -29,7 +29,7 @@ CREATE TABLE BookAuthor (
     isbn VARCHAR(20),
     author_name VARCHAR(100),
     PRIMARY KEY (isbn, author_name),
-    FOREIGN KEY (isbn) REFERENCES Book(isbn)
+    FOREIGN KEY (isbn) REFERENCES Book(isbn) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE PublisherOrder (
@@ -39,7 +39,7 @@ CREATE TABLE PublisherOrder (
     order_quantity INT NOT NULL,
     order_date DATE NOT NULL,
     status ENUM('Pending', 'Confirmed') NOT NULL,
-    FOREIGN KEY (isbn) REFERENCES Book(isbn)
+    FOREIGN KEY (isbn) REFERENCES Book(isbn) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 CREATE TABLE UserAccount (
@@ -60,8 +60,8 @@ CREATE TABLE CartItem (
     isbn VARCHAR(20),
     quantity INT NOT NULL,
     PRIMARY KEY (user_id, isbn),
-    FOREIGN KEY (user_id) REFERENCES UserAccount(user_id),
-    FOREIGN KEY (isbn) REFERENCES Book(isbn)
+    FOREIGN KEY (user_id) REFERENCES UserAccount(user_id) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (isbn) REFERENCES Book(isbn) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE Receipt (
@@ -70,7 +70,7 @@ CREATE TABLE Receipt (
     user_id INT NOT NULL,
     receipt_date DATE NOT NULL,
     total_price DECIMAL(10,2) NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES UserAccount(user_id)
+    FOREIGN KEY (user_id) REFERENCES UserAccount(user_id) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 CREATE TABLE ReceiptBooks (
@@ -80,8 +80,8 @@ CREATE TABLE ReceiptBooks (
     quantity INT NOT NULL,
     unit_price DECIMAL(8,2) NOT NULL,
     PRIMARY KEY (receipt_id, isbn),
-    FOREIGN KEY (receipt_id) REFERENCES Receipt(receipt_id),
-    FOREIGN KEY (isbn) REFERENCES Book(isbn)
+    FOREIGN KEY (receipt_id) REFERENCES Receipt(receipt_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (isbn) REFERENCES Book(isbn) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 -- fe hagat zyada sena fel receiptbooks w receipt, l2eto taleb fel nos total w hagat kda
@@ -98,6 +98,8 @@ SET FOREIGN_KEY_CHECKS=1;
 ALTER TABLE UserAccount ADD UNIQUE (email);
 -- cart quantity must be positive
 ALTER TABLE CartItem ADD CHECK (quantity > 0);
+-- cant make a publisher order w 0 or -ve order quantity
+ALTER TABLE PublisherOrder ADD CHECK (order_quantity > 0);
 
 -- Catalog constraints
 -- Keep the original keys and foreign keys. These checks also cover direct SQL writes.
@@ -204,10 +206,10 @@ begin
         signal sqlstate '45000' set message_text='Negative stock is rejected';
     end if;
 end $$
--- Reorder only when stock moves from strictly above to below the threshold.
+-- Reorder only when stock moves from at or above to below the threshold.
 CREATE TRIGGER reorderstock AFTER UPDATE ON Book FOR EACH ROW
 BEGIN
-    IF OLD.quantity > NEW.threshold AND NEW.quantity < NEW.threshold THEN
+    IF OLD.quantity >= NEW.threshold AND NEW.quantity < NEW.threshold THEN
         INSERT INTO PublisherOrder (isbn, order_quantity, order_date, status)
         VALUES (NEW.isbn, 50, CURDATE(), 'Pending');
     END IF;

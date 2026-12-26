@@ -1,7 +1,11 @@
 <?php
 require 'auth.php';
 $error = '';
-
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_SESSION['user_id'])) {
+    query('DELETE FROM CartItem WHERE user_id=?', $_SESSION['user_id']);
+    $_SESSION = [];
+    session_destroy();
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') 
     {
     $user = query("SELECT user_id,password,role FROM UserAccount WHERE username=?",

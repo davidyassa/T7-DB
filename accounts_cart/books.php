@@ -103,7 +103,9 @@ if ($filters['category'] !== '' && !in_array($filters['category'], $categories, 
     $error = 'Enter a price from 0 to 999999.99.';
 }
 $books = $error === '' ? search_books($active_filters) : [];
-
+$in_cart = $is_admin ? [] : array_column(
+    query('SELECT isbn, quantity FROM CartItem WHERE user_id=?', $_SESSION['user_id'])->fetch_all(MYSQLI_ASSOC),
+    'quantity', 'isbn');
 page_top('Books');
 ?>
 <?php if ($msg !== ''): ?>
@@ -151,11 +153,15 @@ page_top('Books');
                     </td>
                     <td><?= e($book['authors'] ?? '-') ?><br><small><?= e($book['publisher']) ?></small></td>
                     <td><?= e($book['price']) ?></td>
-                    <td><?= $book['quantity'] > 0 ? e($book['quantity']) : 'Out of stock' ?></td>
+                    <?php $mine = $in_cart[$book['isbn']] ?? 0; $left = max(0, $book['quantity'] - $mine); ?>
+                        <td>
+                        <?= $left > 0 ? $left : ($mine ? 'All in your cart' : 'Out of stock') ?>
+                        <?php if ($mine): ?><br><small><?= $mine ?> in your cart</small><?php endif; ?>
+                    </td>
                     <td>
                         <?php if ($is_admin): ?>
                             <a href="../catalog/book_form.php?isbn=<?= rawurlencode($book['isbn']) ?>">Edit</a>
-                        <?php elseif ($book['quantity'] > 0): ?>
+                        <?php elseif ($left > 0): ?>
                             <form method="post">
                                 <input type="hidden" name="isbn" value="<?= e($book['isbn']) ?>">
                                 <button title="Add to cart" aria-label="Add to cart">+</button>
