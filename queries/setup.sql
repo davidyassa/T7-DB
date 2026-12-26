@@ -1,6 +1,3 @@
--- Fresh bookstore setup. Import this file once into a server without a bookstore database.
-
--- Database and tables
 CREATE DATABASE bookstore;
 USE bookstore;
 
@@ -89,20 +86,20 @@ CREATE TABLE ReceiptBooks (
 
 -- NOTE: Odam fel shoghl mhtagen n7dd lw fe conditions, w le 3mlna delete hayhsl eh w kda. Da base bs.
 
--- Account and cart constraints
--- user_id gets numbered automatically (needed for signup)
+-- Constraints el account wel cart
+-- user_id gets numbered automatically (m7tgnha ll signup)
 SET FOREIGN_KEY_CHECKS=0;
 ALTER TABLE UserAccount MODIFY user_id INT NOT NULL AUTO_INCREMENT;
 SET FOREIGN_KEY_CHECKS=1;
--- no two accounts with the same e-mail
+-- maynf3sh etnen accounts b nfs el email
 ALTER TABLE UserAccount ADD UNIQUE (email);
--- cart quantity must be positive
+-- cart quantity lazm positive
 ALTER TABLE CartItem ADD CHECK (quantity > 0);
--- cant make a publisher order w 0 or -ve order quantity
+-- m2drsh a3ml a publisher order b 0 or -ve order quantity
 ALTER TABLE PublisherOrder ADD CHECK (order_quantity > 0);
 
 -- Catalog constraints
--- Keep the original keys and foreign keys. These checks also cover direct SQL writes.
+-- bykhle el original keys and foreign keys. El checks also cover direct SQL writes.
 ALTER TABLE Book
     ADD CONSTRAINT book_isbn_not_blank CHECK (CHAR_LENGTH(TRIM(isbn)) > 0),
     ADD CONSTRAINT book_title_not_blank CHECK (CHAR_LENGTH(TRIM(title)) > 0),
@@ -112,20 +109,21 @@ ALTER TABLE Book
     ADD CONSTRAINT book_quantity_nonnegative CHECK (quantity >= 0),
     ADD CONSTRAINT book_threshold_nonnegative CHECK (threshold >= 0);
 
--- The add/edit transaction also requires at least one author per book.
+-- The add/edit transaction m7tag 3al 22al author wahed ll ketab
 ALTER TABLE BookAuthor
     ADD CONSTRAINT book_author_not_blank CHECK (CHAR_LENGTH(TRIM(author_name)) > 0);
 
 -- Checkout and inventory automation
-DELIMITER $$
+DELIMITER $$ -- hena bs bnghyr el end of command, 3shan el semi-colon mt3mlsh trigger l ay haga gowa el code
 
--- A NULL ISBN checks out the customer's cart. An ISBN records one counter sale.
+-- NULL ISBN = el customer by3ml checkout ll cart. Lw feh ISBN = el admin by-record sale l ketab wa7ed
 CREATE PROCEDURE RecordSale(IN account_id INT, IN counter_isbn VARCHAR(20), IN copies_sold INT)
 BEGIN
     DECLARE account_role VARCHAR(8);
-    DECLARE sale_receipt_id INT;
-    DECLARE item_count INT;
+    DECLARE new_receipt_id INT;
+    DECLARE cart_total_price DECIMAL(10,2);
 
+    -- error case, ROLL BACK!
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -134,79 +132,114 @@ BEGIN
 
     START TRANSACTION;
 
-    -- Serialize sales for one account and coordinate with cart updates.
+    -- Hal el account da msmo7lo? (FOR UPDATE by-lock el row l7d ma n5ls)
     SELECT role INTO account_role FROM UserAccount WHERE user_id = account_id FOR UPDATE;
+
     IF account_role IS NULL
        OR (counter_isbn IS NULL AND account_role <> 'customer')
        OR (counter_isbn IS NOT NULL AND account_role <> 'admin') THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'This account cannot record that sale';
     END IF;
 
-    IF counter_isbn IS NOT NULL AND (copies_sold IS NULL OR copies_sold < 1) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Copies sold must be at least 1';
-    END IF;
+    IF counter_isbn IS NULL THEN -- cart checkout
 
-    INSERT INTO Receipt (user_id, receipt_date, total_price)
-    VALUES (account_id, CURDATE(), 0);
-    SET sale_receipt_id = LAST_INSERT_ID();
-
-    -- Snapshot each quantity and price before updating stock.
-    IF counter_isbn IS NULL THEN
-        INSERT INTO ReceiptBooks (receipt_id, isbn, quantity, unit_price)
-        SELECT sale_receipt_id, b.isbn, c.quantity, b.price
-        FROM CartItem c JOIN Book b ON b.isbn = c.isbn
-        WHERE c.user_id = account_id
-        FOR UPDATE;
-        SET item_count = ROW_COUNT();
-        IF item_count = 0 THEN
+        -- Hal cart empty?
+        IF (SELECT COUNT(*) FROM CartItem WHERE user_id = account_id) = 0 THEN
             SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Cart is empty';
         END IF;
-    ELSE
-        INSERT INTO ReceiptBooks (receipt_id, isbn, quantity, unit_price)
-        SELECT sale_receipt_id, b.isbn, copies_sold, b.price
-        FROM Book b WHERE b.isbn = counter_isbn
+
+        -- el total price
+        SELECT SUM(CartItem.quantity * Book.price) INTO cart_total_price
+        FROM CartItem
+        JOIN Book ON CartItem.isbn = Book.isbn
+        WHERE CartItem.user_id = account_id
         FOR UPDATE;
-        SET item_count = ROW_COUNT();
-        IF item_count = 0 THEN
+
+        -- abl ay haga, lw mfish aslan kemeya kefaya, ERROR!
+        IF EXISTS (
+            SELECT * FROM CartItem
+            JOIN Book ON CartItem.isbn = Book.isbn
+            WHERE CartItem.user_id = account_id
+            AND CartItem.quantity > Book.quantity
+            FOR UPDATE
+        ) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Not enough stock';
+        END IF;
+
+    ELSE -- counter sale
+
+        IF copies_sold IS NULL OR copies_sold < 1 THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Copies sold must be at least 1';
+        END IF;
+
+        -- el total price
+        SELECT price * copies_sold INTO cart_total_price
+        FROM Book WHERE isbn = counter_isbn
+        FOR UPDATE;
+
+        IF cart_total_price IS NULL THEN
             SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No book with this ISBN';
         END IF;
+
+        IF (SELECT quantity FROM Book WHERE isbn = counter_isbn FOR UPDATE) < copies_sold THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Not enough stock';
+        END IF;
+
     END IF;
 
-    -- Deduct each line once. If a line lacks stock, undo the whole sale.
-    UPDATE Book b JOIN ReceiptBooks rb ON rb.isbn = b.isbn
-    SET b.quantity = b.quantity - rb.quantity
-    WHERE rb.receipt_id = sale_receipt_id AND b.quantity >= rb.quantity;
-    IF ROW_COUNT() <> item_count THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Not enough stock';
-    END IF;
+    -- N3ml el receipt
+    INSERT INTO Receipt (user_id, receipt_date, total_price)
+    VALUES (account_id, CURDATE(), cart_total_price);
 
-    UPDATE Receipt
-    SET total_price = (SELECT SUM(quantity * unit_price) FROM ReceiptBooks
-                       WHERE receipt_id = sale_receipt_id)
-    WHERE receipt_id = sale_receipt_id;
+    SET new_receipt_id = LAST_INSERT_ID(); -- el receipt id AUTO INCREMENT, fahna 3yzeno fa bn2olo hat akher haga dkhltha
 
     IF counter_isbn IS NULL THEN
+
+        -- El cart books ll receipt
+        INSERT INTO ReceiptBooks (receipt_id, isbn, quantity, unit_price)
+        SELECT new_receipt_id, CartItem.isbn, CartItem.quantity, Book.price
+        FROM CartItem
+        JOIN Book ON CartItem.isbn = Book.isbn
+        WHERE CartItem.user_id = account_id;
+
+        -- Nn2as 3adad el books
+        UPDATE Book
+        JOIN CartItem ON Book.isbn = CartItem.isbn
+        SET Book.quantity = Book.quantity - CartItem.quantity
+        WHERE CartItem.user_id = account_id;
+
+        -- Empty el cart
         DELETE FROM CartItem WHERE user_id = account_id;
+
+    ELSE
+
+        INSERT INTO ReceiptBooks (receipt_id, isbn, quantity, unit_price)
+        SELECT new_receipt_id, isbn, copies_sold, price
+        FROM Book WHERE isbn = counter_isbn;
+
+        -- Nn2as 3adad el books
+        UPDATE Book SET quantity = quantity - copies_sold WHERE isbn = counter_isbn;
+
     END IF;
 
-    COMMIT;
-END$$
+    COMMIT; -- abl ma nwsl l de, MFISH AY HAGA KANT SAVED! 3shan lw hsl error fel nos, may2srsh 3ala 3adad el ktob aw ay haga
+END$$ -- shokran, khlsna el $$ ka end of command
 
--- Keep the checkout page's existing entry point.
+
 CREATE PROCEDURE Checkout(IN customer_id INT)
 BEGIN
     CALL RecordSale(customer_id, NULL, NULL);
 END$$
 
 -- modify existing books
--- b,c)
 create trigger checkstock before update on book for each row
 begin
     if new.quantity<0 then
         signal sqlstate '45000' set message_text='Negative stock is rejected';
     end if;
 end $$
--- Reorder only when stock moves from at or above to below the threshold.
+
+-- Han-reorder bas lama stock moves from at or above to below the threshold.
 CREATE TRIGGER reorderstock AFTER UPDATE ON Book FOR EACH ROW
 BEGIN
     IF OLD.quantity >= NEW.threshold AND NEW.quantity < NEW.threshold THEN
@@ -222,4 +255,4 @@ begin
     end if;
 end $$
 
-DELIMITER ;
+DELIMITER ; -- nerg3ha tane ll semicolon

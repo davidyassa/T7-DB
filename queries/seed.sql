@@ -1,6 +1,5 @@
 USE bookstore;
-
--- Import once after setup.sql. All dates are relative to the day of import.
+-- Import mara wahda
 START TRANSACTION;
 
 
@@ -50,7 +49,7 @@ INSERT INTO PublisherOrder (isbn, order_quantity, order_date, status) VALUES
 ('9780000000007', 50, CURDATE() - INTERVAL 3 MONTH, 'Confirmed'),
 ('9780000000010', 50, CURDATE() - INTERVAL 5 MONTH, 'Confirmed');
 
--- Demo logins use the same local-only password. Keep the stored value PHP-compatible.
+-- Demo logins btst3ml nfs el local-only password. Khale el stored value PHP-compatible.
 SET @demo_password_hash = '$2y$10$SyLZHiq71rZNHAI/75F/luOnwT2fwOVhXDkzWg1FjlRqcL3owOtHq';
 
 INSERT INTO UserAccount (user_id, username, password, first_name, last_name, email, phone, shipping_address, role) VALUES
