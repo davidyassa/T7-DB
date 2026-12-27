@@ -98,6 +98,12 @@ ALTER TABLE CartItem ADD CHECK (quantity > 0);
 -- m2drsh a3ml a publisher order b 0 or -ve order quantity
 ALTER TABLE PublisherOrder ADD CHECK (order_quantity > 0);
 
+
+-- mfish negative values
+ALTER TABLE ReceiptBooks ADD CHECK (quantity > 0);
+ALTER TABLE ReceiptBooks ADD CHECK (unit_price >= 0);
+ALTER TABLE Receipt ADD CHECK (total_price >= 0);
+
 -- Catalog constraints
 -- bykhle el original keys and foreign keys. El checks also cover direct SQL writes.
 ALTER TABLE Book
@@ -254,5 +260,13 @@ begin
         update book set quantity=quantity+new.order_quantity where isbn=new.isbn;
     end if;
 end $$
+
+
+CREATE TRIGGER keepconfirmed BEFORE UPDATE ON PublisherOrder FOR EACH ROW
+BEGIN
+    IF OLD.status = 'Confirmed' AND NEW.status = 'Pending' THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Order is already confirmed';
+    END IF;
+END$$
 
 DELIMITER ; -- nerg3ha tane ll semicolon
