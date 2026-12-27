@@ -2,7 +2,7 @@
 
 A PHP and MariaDB project for Database Systems, Fall 2026, at Alexandria University. Customers browse and purchase books. Administrators manage the catalog, record counter sales, replenish stock, and run reports.
 
-- [Final project report (PDF)](output/pdf/Bookstore_Project_Report.pdf)
+- [Final project report (PDF)](docs/Bookstore_Project_Report.pdf)
 - [Relational schema, ERD, screen logic, and team contributions](docs/project-report.md)
 
 ## Features
